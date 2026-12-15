@@ -1,0 +1,2104 @@
+{
+  "actionTypes": {
+    "anchor-record": {
+      "apiName": "anchor-record",
+      "description": "Anchor a case record on the chain at the current block height.",
+      "displayName": "Anchor Record",
+      "operations": [
+        {
+          "objectTypeApiName": "CaseRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "blockHeight": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "BlockHeight",
+          "required": true,
+          "typeClasses": []
+        },
+        "botId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BotId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cidAnchor": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CidAnchor",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ledgerEntry": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LedgerEntry",
+          "required": true,
+          "typeClasses": []
+        },
+        "quorumId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "QuorumId",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecordId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.anchor-record",
+      "status": "ACTIVE"
+    },
+    "convene-quorum": {
+      "apiName": "convene-quorum",
+      "description": "Convene a new consensus quorum for a pending case record.",
+      "displayName": "Convene Quorum",
+      "operations": [
+        {
+          "objectTypeApiName": "ConsensusQuorum",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "backend": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Backend",
+          "required": true,
+          "typeClasses": []
+        },
+        "convenedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ConvenedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "nodeCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "NodeCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "quorumId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "QuorumId",
+          "required": true,
+          "typeClasses": []
+        },
+        "threshold": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Threshold",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.convene-quorum",
+      "status": "ACTIVE"
+    },
+    "evaluate-gate": {
+      "apiName": "evaluate-gate",
+      "description": "Run a bidirectional evaluation of a charter gate against current bot outputs.",
+      "displayName": "Evaluate Charter Gate",
+      "operations": [
+        {
+          "objectTypeApiName": "CharterGate",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "gateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateId",
+          "required": true,
+          "typeClasses": []
+        },
+        "gateType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateType",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "isBidirectional": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsBidirectional",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastEvaluated": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastEvaluated",
+          "required": false,
+          "typeClasses": []
+        },
+        "passRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PassRate",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.evaluate-gate",
+      "status": "ACTIVE"
+    },
+    "sync-governor": {
+      "apiName": "sync-governor",
+      "description": "Synchronise the governor state with the latest bot and gate statuses.",
+      "displayName": "Sync Governor",
+      "operations": [
+        {
+          "objectTypeApiName": "GovernorState",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "activeGates": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ActiveGates",
+          "required": true,
+          "typeClasses": []
+        },
+        "consensusMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsensusMode",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "isLive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsLive",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastSync": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastSync",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.sync-governor",
+      "status": "ACTIVE"
+    },
+    "tick-bot": {
+      "apiName": "tick-bot",
+      "description": "Advance the autonomous tick cycle for a procedure bot, triggering its statute analysis.",
+      "displayName": "Tick Bot",
+      "operations": [
+        {
+          "objectTypeApiName": "ProcedureBot",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "botId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BotId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "iccOrgan": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IccOrgan",
+          "required": true,
+          "typeClasses": []
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastTick": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastTick",
+          "required": false,
+          "typeClasses": []
+        },
+        "statuteArticle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatuteArticle",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.tick-bot",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-icc under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "CaseRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "producingBot",
+          "cardinality": "ONE",
+          "displayName": "producingBot",
+          "foreignKeyPropertyApiName": "botId",
+          "linkTypeRid": "ri.ProcedureBot.bot-produces-record.CaseRecord",
+          "objectTypeApiName": "ProcedureBot",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "conveningQuorum",
+          "cardinality": "ONE",
+          "displayName": "conveningQuorum",
+          "foreignKeyPropertyApiName": "quorumId",
+          "linkTypeRid": "ri.ConsensusQuorum.quorum-convenes-for-record.CaseRecord",
+          "objectTypeApiName": "ConsensusQuorum",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CaseRecord",
+        "datasources": [],
+        "description": "An immutable case record assembled by the registry bot, anchored on the chain.",
+        "displayName": "Case Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "recordId",
+        "properties": {
+          "blockHeight": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "BlockHeight",
+            "rid": "ri.CaseRecord.blockHeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "botId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BotId",
+            "rid": "ri.CaseRecord.botId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cidAnchor": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CidAnchor",
+            "rid": "ri.CaseRecord.cidAnchor",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CaseRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CaseRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CaseRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CaseRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ledgerEntry": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LedgerEntry",
+            "rid": "ri.CaseRecord.ledgerEntry",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quorumId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "QuorumId",
+            "rid": "ri.CaseRecord.quorumId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RecordId",
+            "rid": "ri.CaseRecord.recordId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CaseRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CaseRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CaseRecord",
+        "status": "ACTIVE",
+        "titleProperty": "recordId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CharterGate": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "enforcingGovernor",
+          "cardinality": "ONE",
+          "displayName": "enforcingGovernor",
+          "foreignKeyPropertyApiName": "governorId",
+          "linkTypeRid": "ri.GovernorState.governor-enforces-gate.CharterGate",
+          "objectTypeApiName": "GovernorState",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CharterGate",
+        "datasources": [],
+        "description": "A constitutional gate that validates bot outputs before they enter the consensus plane.",
+        "displayName": "Charter Gate",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "gateId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CharterGate.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CharterGate.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CharterGate.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateId",
+            "rid": "ri.CharterGate.gateId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateType",
+            "rid": "ri.CharterGate.gateType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CharterGate.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernorId",
+            "rid": "ri.CharterGate.governorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isBidirectional": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsBidirectional",
+            "rid": "ri.CharterGate.isBidirectional",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastEvaluated": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastEvaluated",
+            "rid": "ri.CharterGate.lastEvaluated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "passRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PassRate",
+            "rid": "ri.CharterGate.passRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CharterGate.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CharterGate.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CharterGate",
+        "status": "ACTIVE",
+        "titleProperty": "gateId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ConsensusQuorum": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "convenedRecords",
+          "cardinality": "MANY",
+          "displayName": "convenedRecords",
+          "linkTypeRid": "ri.ConsensusQuorum.quorum-convenes-for-record.CaseRecord",
+          "objectTypeApiName": "CaseRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ConsensusQuorum",
+        "datasources": [],
+        "description": "A quorum of nodes participating in the agreement plane for a given procedure.",
+        "displayName": "Consensus Quorum",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "quorumId",
+        "properties": {
+          "backend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Backend",
+            "rid": "ri.ConsensusQuorum.backend",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "convenedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ConvenedAt",
+            "rid": "ri.ConsensusQuorum.convenedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ConsensusQuorum.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ConsensusQuorum.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ConsensusQuorum.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ConsensusQuorum.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "nodeCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "NodeCount",
+            "rid": "ri.ConsensusQuorum.nodeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quorumId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "QuorumId",
+            "rid": "ri.ConsensusQuorum.quorumId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "threshold": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Threshold",
+            "rid": "ri.ConsensusQuorum.threshold",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ConsensusQuorum.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ConsensusQuorum.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ConsensusQuorum",
+        "status": "ACTIVE",
+        "titleProperty": "quorumId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "GovernorState": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "overseenBots",
+          "cardinality": "MANY",
+          "displayName": "overseenBots",
+          "linkTypeRid": "ri.GovernorState.governor-oversees-bot.ProcedureBot",
+          "objectTypeApiName": "ProcedureBot",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "enforcedGates",
+          "cardinality": "MANY",
+          "displayName": "enforcedGates",
+          "linkTypeRid": "ri.GovernorState.governor-enforces-gate.CharterGate",
+          "objectTypeApiName": "CharterGate",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "GovernorState",
+        "datasources": [],
+        "description": "The independent governor that coordinates bot execution and enforces charter gates.",
+        "displayName": "Governor State",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "governorId",
+        "properties": {
+          "activeGates": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ActiveGates",
+            "rid": "ri.GovernorState.activeGates",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consensusMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsensusMode",
+            "rid": "ri.GovernorState.consensusMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.GovernorState.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.GovernorState.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.GovernorState.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.GovernorState.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernorId",
+            "rid": "ri.GovernorState.governorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isLive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsLive",
+            "rid": "ri.GovernorState.isLive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastSync": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastSync",
+            "rid": "ri.GovernorState.lastSync",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.GovernorState.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.GovernorState.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.GovernorState",
+        "status": "ACTIVE",
+        "titleProperty": "governorId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ProcedureBot": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "analysedArticles",
+          "cardinality": "MANY",
+          "displayName": "analysedArticles",
+          "linkTypeRid": "ri.ProcedureBot.bot-analyses-article.StatuteArticle",
+          "objectTypeApiName": "StatuteArticle",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "producedRecords",
+          "cardinality": "MANY",
+          "displayName": "producedRecords",
+          "linkTypeRid": "ri.ProcedureBot.bot-produces-record.CaseRecord",
+          "objectTypeApiName": "CaseRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "overseeingGovernor",
+          "cardinality": "ONE",
+          "displayName": "overseeingGovernor",
+          "foreignKeyPropertyApiName": "governorId",
+          "linkTypeRid": "ri.GovernorState.governor-oversees-bot.ProcedureBot",
+          "objectTypeApiName": "GovernorState",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ProcedureBot",
+        "datasources": [],
+        "description": "An autonomous bot instance responsible for a specific ICC procedural function under the Rome Statute.",
+        "displayName": "Procedure Bot",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "botId",
+        "properties": {
+          "botId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BotId",
+            "rid": "ri.ProcedureBot.botId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ProcedureBot.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ProcedureBot.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ProcedureBot.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ProcedureBot.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernorId",
+            "rid": "ri.ProcedureBot.governorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "iccOrgan": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IccOrgan",
+            "rid": "ri.ProcedureBot.iccOrgan",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.ProcedureBot.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastTick": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastTick",
+            "rid": "ri.ProcedureBot.lastTick",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statuteArticle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatuteArticle",
+            "rid": "ri.ProcedureBot.statuteArticle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ProcedureBot.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ProcedureBot.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ProcedureBot",
+        "status": "ACTIVE",
+        "titleProperty": "botId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "StatuteArticle": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "analysingBots",
+          "cardinality": "ONE",
+          "displayName": "analysingBots",
+          "foreignKeyPropertyApiName": "botId",
+          "linkTypeRid": "ri.ProcedureBot.bot-analyses-article.StatuteArticle",
+          "objectTypeApiName": "ProcedureBot",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "StatuteArticle",
+        "datasources": [],
+        "description": "A Rome Statute article or paragraph that a bot is authorised to interpret.",
+        "displayName": "Statute Article",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "articleId",
+        "properties": {
+          "articleId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArticleId",
+            "rid": "ri.StatuteArticle.articleId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "botId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BotId",
+            "rid": "ri.StatuteArticle.botId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chapter": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Chapter",
+            "rid": "ri.StatuteArticle.chapter",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.StatuteArticle.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.StatuteArticle.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.StatuteArticle.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.StatuteArticle.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isChapeau": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsChapeau",
+            "rid": "ri.StatuteArticle.isChapeau",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastAmended": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastAmended",
+            "rid": "ri.StatuteArticle.lastAmended",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "paragraph": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Paragraph",
+            "rid": "ri.StatuteArticle.paragraph",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.StatuteArticle.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.StatuteArticle.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.StatuteArticle",
+        "status": "ACTIVE",
+        "titleProperty": "articleId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiIcc",
+    "description": "Ontology modelling the nine autonomous bots, governor, and consensus plane of the openICC Rome Status analytic pipeline for ICC procedural governance.",
+    "displayName": "OpenICC Autonomous Procedure Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-icc-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}
