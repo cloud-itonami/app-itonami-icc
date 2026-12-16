@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace tickBot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    botId: {
-      displayName: 'BotId';
+    botName: {
+      displayName: 'BotName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,6 +35,12 @@ export namespace tickBot {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,32 +53,38 @@ export namespace tickBot {
       nullable: false;
       type: 'string';
     };
-    governorId: {
-      displayName: 'GovernorId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     iccOrgan: {
       displayName: 'IccOrgan';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isRunning: {
+      displayName: 'IsRunning';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    lastTick: {
-      displayName: 'LastTick';
+    lastTickAt: {
+      displayName: 'LastTickAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    statuteArticle: {
-      displayName: 'StatuteArticle';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    statuteArticles: {
+      displayName: 'StatuteArticles';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +104,34 @@ export namespace tickBot {
   };
 
   /**
-   * Advance the autonomous tick cycle for a procedure bot, triggering its statute analysis.
+   * Execute one autonomous tick cycle for a procedure bot, advancing its analytic state and updating the last-tick timestamp.
    */
   export interface Params {
-    readonly botId: ActionParam.PrimitiveType<'string'>;
+    readonly botName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly iccOrgan: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly isRunning?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastTick?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastTickAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly statuteArticle: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly statuteArticles: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace tickBot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Advance the autonomous tick cycle for a procedure bot, triggering its statute analysis.
+     * Execute one autonomous tick cycle for a procedure bot, advancing its analytic state and updating the last-tick timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: tickBot.Params,
@@ -132,29 +156,32 @@ export namespace tickBot {
 }
 
 /**
- * Advance the autonomous tick cycle for a procedure bot, triggering its statute analysis.
+ * Execute one autonomous tick cycle for a procedure bot, advancing its analytic state and updating the last-tick timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} botId
+ * @param {ActionParam.PrimitiveType<"string">} botName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorId]
  * @param {ActionParam.PrimitiveType<"string">} iccOrgan
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastTick]
- * @param {ActionParam.PrimitiveType<"string">} statuteArticle
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRunning]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastTickAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statuteArticles
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface tickBot extends ActionDefinition<tickBot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'tickBot';
-    description: 'Advance the autonomous tick cycle for a procedure bot, triggering its statute analysis.';
+    description: 'Execute one autonomous tick cycle for a procedure bot, advancing its analytic state and updating the last-tick timestamp.';
     displayName: 'Tick Bot';
     modifiedEntities: {
       ProcedureBot: {

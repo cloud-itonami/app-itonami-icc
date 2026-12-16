@@ -1,4 +1,11 @@
-export { anchorRecord, conveneQuorum, evaluateGate, syncGovernor, tickBot } from './ontology/actions.js';
+export {
+  anchorRecord,
+  conveneQuorum,
+  evaluateGate,
+  promoteExecutionMode,
+  syncGovernor,
+  tickBot,
+} from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
@@ -8,7 +15,9 @@ export {
   CaseRecord,
   CharterGate,
   ConsensusQuorum,
+  RepositoryAnchor,
   GovernorState,
+  SekaiShushuDomain,
   ProcedureBot,
   StatuteArticle,
 } from './ontology/objects.js';

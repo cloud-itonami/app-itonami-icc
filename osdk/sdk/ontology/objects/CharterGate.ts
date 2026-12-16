@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorState } from './GovernorState.js';
+import type { ProcedureBot } from './ProcedureBot.js';
+import type { CaseRecord } from './CaseRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,33 @@ import type {
 
 export namespace CharterGate {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'gateId'
-    | 'gateType'
+    | 'gateDirection'
+    | 'gateName'
     | 'governanceStatus'
-    | 'governorId'
-    | 'isBidirectional'
-    | 'lastEvaluated'
-    | 'passRate'
+    | 'isPassed'
+    | 'lastEvaluatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly enforcingGovernor: $SingleLinkAccessor<GovernorState>;
+    readonly appliedCases: CaseRecord.ObjectSet;
+    readonly evaluatingBots: $SingleLinkAccessor<ProcedureBot>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,21 +60,27 @@ export namespace CharterGate {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GateId'
+     *   display name: 'GateDirection'
      */
-    readonly gateId: $PropType['string'];
+    readonly gateDirection: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GateType'
+     *   display name: 'GateName'
      */
-    readonly gateType: $PropType['string'] | undefined;
+    readonly gateName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +90,27 @@ export namespace CharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'IsPassed'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly isPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsBidirectional'
+     *   display name: 'LastEvaluatedAt'
      */
-    readonly isBidirectional: $PropType['boolean'] | undefined;
+    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastEvaluated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassRate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly passRate: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +144,16 @@ export interface CharterGate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CharterGate';
-  primaryKeyApiName: 'gateId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CharterGate.ObjectSet;
     props: CharterGate.Props;
     linksType: CharterGate.Links;
     strictProps: CharterGate.StrictProps;
-    requiredProps: 'gateId';
+    requiredProps: 'entityId';
     apiName: 'CharterGate';
-    description: 'A constitutional gate that validates bot outputs before they enter the consensus plane.';
+    description: 'A governance gate that a case record must pass through before proceeding to the next pipeline stage, encoding the fourteen constitutional checks defined in the openicc charter.';
     displayName: 'Charter Gate';
     icon: {
       type: 'blueprint';
@@ -146,18 +162,25 @@ export interface CharterGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enforcingGovernor: $ObjectMetadata.Link<GovernorState, false>;
+      appliedCases: $ObjectMetadata.Link<CaseRecord, true>;
+      evaluatingBots: $ObjectMetadata.Link<ProcedureBot, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,21 +196,27 @@ export interface CharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateId'
+       *   display name: 'GateDirection'
        */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      gateDirection: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateType'
+       *   display name: 'GateName'
        */
-      gateType: $PropertyDef<'string', 'nullable', 'single'>;
+      gateName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +226,27 @@ export interface CharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'IsPassed'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      isPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsBidirectional'
+       *   display name: 'LastEvaluatedAt'
        */
-      isBidirectional: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastEvaluated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassRate'
+       *   display name: 'RepositoryAnchorId'
        */
-      passRate: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +262,7 @@ export interface CharterGate extends $ObjectTypeDefinition {
     };
     rid: 'ri.CharterGate';
     status: 'ACTIVE';
-    titleProperty: 'gateId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +272,7 @@ export const CharterGate = {
   type: 'object',
   apiName: 'CharterGate',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CharterGate',

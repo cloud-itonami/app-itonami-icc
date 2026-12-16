@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProcedureBot } from './ProcedureBot.js';
-import type { CharterGate } from './CharterGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +17,38 @@ import type {
 
 export namespace GovernorState {
   export type PropertyKeys =
-    | 'activeGates'
-    | 'consensusMode'
+    | 'activeBotCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'isLive'
-    | 'lastSync'
+    | 'isEgressBlocked'
+    | 'ontologyVerificationState'
+    | 'openGateCount'
+    | 'repositoryAnchorId'
+    | 'syncedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly enforcedGates: CharterGate.ObjectSet;
-    readonly overseenBots: ProcedureBot.ObjectSet;
+    readonly monitoredBots: ProcedureBot.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveGates'
+     *   display name: 'ActiveBotCount'
      */
-    readonly activeGates: $PropType['integer'] | undefined;
+    readonly activeBotCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsensusMode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consensusMode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,6 +64,12 @@ export namespace GovernorState {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,21 +82,33 @@ export namespace GovernorState {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'IsEgressBlocked'
      */
-    readonly governorId: $PropType['string'];
+    readonly isEgressBlocked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsLive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isLive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSync'
+     *   display name: 'OpenGateCount'
      */
-    readonly lastSync: $PropType['timestamp'] | undefined;
+    readonly openGateCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SyncedAt'
+     */
+    readonly syncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -123,16 +142,16 @@ export interface GovernorState extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GovernorState';
-  primaryKeyApiName: 'governorId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GovernorState.ObjectSet;
     props: GovernorState.Props;
     linksType: GovernorState.Links;
     strictProps: GovernorState.StrictProps;
-    requiredProps: 'governorId';
+    requiredProps: 'entityId';
     apiName: 'GovernorState';
-    description: 'The independent governor that coordinates bot execution and enforces charter gates.';
+    description: 'The independent governor process that monitors all nine bots and fourteen gates, enforcing the execution-mode transition from VALIDATE_ONLY to VALIDATE_AND_EXECUTE.';
     displayName: 'Governor State';
     icon: {
       type: 'blueprint';
@@ -141,31 +160,30 @@ export interface GovernorState extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enforcedGates: $ObjectMetadata.Link<CharterGate, true>;
-      overseenBots: $ObjectMetadata.Link<ProcedureBot, true>;
+      monitoredBots: $ObjectMetadata.Link<ProcedureBot, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governorId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveGates'
+       *   display name: 'ActiveBotCount'
        */
-      activeGates: $PropertyDef<'integer', 'nullable', 'single'>;
+      activeBotCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsensusMode'
+       *   display name: 'CanonicalTargetId'
        */
-      consensusMode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,6 +199,12 @@ export interface GovernorState extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -193,21 +217,33 @@ export interface GovernorState extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'IsEgressBlocked'
        */
-      governorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isEgressBlocked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsLive'
+       *   display name: 'OntologyVerificationState'
        */
-      isLive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSync'
+       *   display name: 'OpenGateCount'
        */
-      lastSync: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      openGateCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SyncedAt'
+       */
+      syncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +259,7 @@ export interface GovernorState extends $ObjectTypeDefinition {
     };
     rid: 'ri.GovernorState';
     status: 'ACTIVE';
-    titleProperty: 'governorId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +269,7 @@ export const GovernorState = {
   type: 'object',
   apiName: 'GovernorState',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governorId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GovernorState',

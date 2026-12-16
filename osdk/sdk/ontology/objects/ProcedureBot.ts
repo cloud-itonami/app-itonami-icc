@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StatuteArticle } from './StatuteArticle.js';
 import type { CaseRecord } from './CaseRecord.js';
+import type { CharterGate } from './CharterGate.js';
 import type { GovernorState } from './GovernorState.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,32 +19,41 @@ import type {
 
 export namespace ProcedureBot {
   export type PropertyKeys =
-    | 'botId'
+    | 'botName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
     | 'iccOrgan'
-    | 'isActive'
-    | 'lastTick'
-    | 'statuteArticle'
+    | 'isRunning'
+    | 'lastTickAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statuteArticles'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly analysedArticles: StatuteArticle.ObjectSet;
-    readonly overseeingGovernor: $SingleLinkAccessor<GovernorState>;
-    readonly producedRecords: CaseRecord.ObjectSet;
+    readonly assignedCases: $SingleLinkAccessor<CaseRecord>;
+    readonly evaluatedGates: CharterGate.ObjectSet;
+    readonly monitoringGovernor: $SingleLinkAccessor<GovernorState>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BotId'
+     *   display name: 'BotName'
      */
-    readonly botId: $PropType['string'];
+    readonly botName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,6 +69,12 @@ export namespace ProcedureBot {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -72,33 +87,39 @@ export namespace ProcedureBot {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
-     */
-    readonly governorId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IccOrgan'
      */
     readonly iccOrgan: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsRunning'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isRunning: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastTick'
+     *   display name: 'LastTickAt'
      */
-    readonly lastTick: $PropType['timestamp'] | undefined;
+    readonly lastTickAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteArticle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly statuteArticle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatuteArticles'
+     */
+    readonly statuteArticles: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,16 +153,16 @@ export interface ProcedureBot extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ProcedureBot';
-  primaryKeyApiName: 'botId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ProcedureBot.ObjectSet;
     props: ProcedureBot.Props;
     linksType: ProcedureBot.Links;
     strictProps: ProcedureBot.StrictProps;
-    requiredProps: 'botId';
+    requiredProps: 'entityId';
     apiName: 'ProcedureBot';
-    description: 'An autonomous bot instance responsible for a specific ICC procedural function under the Rome Statute.';
+    description: 'An autonomous agent responsible for a specific analytic task within the ICC pipeline, mapped to one of the four ICC organs or the defence function.';
     displayName: 'Procedure Bot';
     icon: {
       type: 'blueprint';
@@ -150,26 +171,32 @@ export interface ProcedureBot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      analysedArticles: $ObjectMetadata.Link<StatuteArticle, true>;
-      overseeingGovernor: $ObjectMetadata.Link<GovernorState, false>;
-      producedRecords: $ObjectMetadata.Link<CaseRecord, true>;
+      assignedCases: $ObjectMetadata.Link<CaseRecord, false>;
+      evaluatedGates: $ObjectMetadata.Link<CharterGate, true>;
+      monitoringGovernor: $ObjectMetadata.Link<GovernorState, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'botId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BotId'
+       *   display name: 'BotName'
        */
-      botId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      botName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +212,12 @@ export interface ProcedureBot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,33 +230,39 @@ export interface ProcedureBot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
-       */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IccOrgan'
        */
       iccOrgan: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsRunning'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRunning: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastTick'
+       *   display name: 'LastTickAt'
        */
-      lastTick: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastTickAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteArticle'
+       *   display name: 'OntologyVerificationState'
        */
-      statuteArticle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatuteArticles'
+       */
+      statuteArticles: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -239,7 +278,7 @@ export interface ProcedureBot extends $ObjectTypeDefinition {
     };
     rid: 'ri.ProcedureBot';
     status: 'ACTIVE';
-    titleProperty: 'botId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -249,7 +288,7 @@ export const ProcedureBot = {
   type: 'object',
   apiName: 'ProcedureBot',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'botId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ProcedureBot',

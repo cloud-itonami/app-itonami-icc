@@ -2,115 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.openiccprocedure.ontology
+(ontology cloud.itonami.openiccprocedurebots.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-icc")
-  (:iri-base "https://itonami.cloud/ns/openicc-procedure#")
+  (:iri-base "https://itonami.cloud/ns/openicc-procedure-bots#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :openicc-procedure/ProcedureBot
+  (class :openicc-procedure-bots/CaseRecord
     (:extends [:kotoba/Resource])
-    (:implements [:openicc-procedure/DomainGovernedArtifact])
-    (:primary-key :openicc-procedure/botId)
-    (:required [:openicc-procedure/botId :openicc-procedure/statuteArticle :openicc-procedure/iccOrgan :openicc-procedure/isActive :openicc-procedure/lastTick :openicc-procedure/governorId])
-    (:invariant "Each ProcedureBot must only access StatuteArticles within its authorised statuteArticle scope.")
-    (:meaning "governor"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :openicc-procedure-bots/entityId)
+    (:required [:openicc-procedure-bots/entityId :openicc-procedure-bots/caseTitle :openicc-procedure-bots/sourceCid :openicc-procedure-bots/triggerType :openicc-procedure-bots/openedAt :openicc-procedure-bots/admissibilityGrade])
+    (:invariant "A CaseRecord must carry a non-empty sourceCid before any CharterGate may be evaluated against it.")
+    (:meaning "governed-artifact"))
 
-  (class :openicc-procedure/StatuteArticle
+  (class :openicc-procedure-bots/ProcedureBot
     (:extends [:kotoba/Resource])
-    (:implements [:openicc-procedure/DomainGovernedArtifact])
-    (:primary-key :openicc-procedure/articleId)
-    (:required [:openicc-procedure/articleId :openicc-procedure/chapter :openicc-procedure/paragraph :openicc-procedure/isChapeau :openicc-procedure/lastAmended :openicc-procedure/botId])
-    (:invariant "A CaseRecord once anchored via cidAnchor must never be modified; corrections require a new record.")
-    (:meaning "ledger"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :openicc-procedure-bots/entityId)
+    (:required [:openicc-procedure-bots/entityId :openicc-procedure-bots/botName :openicc-procedure-bots/iccOrgan :openicc-procedure-bots/statuteArticles :openicc-procedure-bots/lastTickAt :openicc-procedure-bots/isRunning])
+    (:invariant "A ProcedureBot may only reference StatuteArticles within its declared statuteArticles scope; cross-scope references are rejected.")
+    (:meaning "autonomous-agent"))
 
-  (class :openicc-procedure/CaseRecord
+  (class :openicc-procedure-bots/CharterGate
     (:extends [:kotoba/Resource])
-    (:implements [:openicc-procedure/DomainGovernedArtifact])
-    (:primary-key :openicc-procedure/recordId)
-    (:required [:openicc-procedure/recordId :openicc-procedure/cidAnchor :openicc-procedure/blockHeight :openicc-procedure/ledgerEntry :openicc-procedure/botId :openicc-procedure/quorumId])
-    (:invariant "Every CharterGate marked isBidirectional must pass both forward and reverse test suites.")
-    (:meaning "charter"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :openicc-procedure-bots/entityId)
+    (:required [:openicc-procedure-bots/entityId :openicc-procedure-bots/gateName :openicc-procedure-bots/gateDirection :openicc-procedure-bots/lastEvaluatedAt :openicc-procedure-bots/isPassed])
+    (:invariant "A CharterGate cannot transition to isPassed=true unless its validationDigest matches the current CaseRecord state digest.")
+    (:meaning "governance-checkpoint"))
 
-  (class :openicc-procedure/GovernorState
+  (class :openicc-procedure-bots/ConsensusQuorum
     (:extends [:kotoba/Resource])
-    (:implements [:openicc-procedure/DomainGovernedArtifact])
-    (:primary-key :openicc-procedure/governorId)
-    (:required [:openicc-procedure/governorId :openicc-procedure/activeGates :openicc-procedure/consensusMode :openicc-procedure/isLive :openicc-procedure/lastSync])
-    (:invariant "A ConsensusQuorum cannot reach agreement below its defined threshold ratio.")
-    (:meaning "consensus"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :openicc-procedure-bots/entityId)
+    (:required [:openicc-procedure-bots/entityId :openicc-procedure-bots/quorumTopic :openicc-procedure-bots/convenedAt :openicc-procedure-bots/requiredVotes :openicc-procedure-bots/affirmativeVotes :openicc-procedure-bots/isResolved])
+    (:invariant "A ConsensusQuorum cannot set isResolved=true unless affirmativeVotes >= requiredVotes.")
+    (:meaning "deliberative-body"))
 
-  (class :openicc-procedure/ConsensusQuorum
+  (class :openicc-procedure-bots/GovernorState
     (:extends [:kotoba/Resource])
-    (:implements [:openicc-procedure/DomainGovernedArtifact])
-    (:primary-key :openicc-procedure/quorumId)
-    (:required [:openicc-procedure/quorumId :openicc-procedure/backend :openicc-procedure/nodeCount :openicc-procedure/threshold :openicc-procedure/convenedAt])
-    (:invariant "The GovernorState must not be controlled by any single ProcedureBot; it operates independently of bot outputs.")
-    (:meaning "arbiter"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :openicc-procedure-bots/entityId)
+    (:required [:openicc-procedure-bots/entityId :openicc-procedure-bots/syncedAt :openicc-procedure-bots/activeBotCount :openicc-procedure-bots/openGateCount :openicc-procedure-bots/isEgressBlocked])
+    (:invariant "GovernorState executionMode cannot be VALIDATE_AND_EXECUTE unless openGateCount equals zero and isEgressBlocked is false.")
+    (:meaning "independent-oversight"))
 
-  (class :openicc-procedure/CharterGate
+  (class :openicc-procedure-bots/StatuteArticle
     (:extends [:kotoba/Resource])
-    (:implements [:openicc-procedure/DomainGovernedArtifact])
-    (:primary-key :openicc-procedure/gateId)
-    (:required [:openicc-procedure/gateId :openicc-procedure/gateType :openicc-procedure/isBidirectional :openicc-procedure/passRate :openicc-procedure/lastEvaluated :openicc-procedure/governorId])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A constitutional gate that validates bot outputs before they enter the consensus plane."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :openicc-procedure-bots/entityId)
+    (:required [:openicc-procedure-bots/entityId :openicc-procedure-bots/articleNumber :openicc-procedure-bots/articleTitle :openicc-procedure-bots/chapterNumber :openicc-procedure-bots/isInForce :openicc-procedure-bots/lastAmendedAt])
+    (:invariant "A StatuteArticle with isInForce=false must not be bound to any active ProcedureBot.")
+    (:meaning "normative-reference"))
 
-  (relation :openicc-procedure/botAnalysesArticle
-    (:from :openicc-procedure/ProcedureBot)
-    (:to :openicc-procedure/StatuteArticle)
-    (:foreign-key :openicc-procedure/botId))
+  (relation :openicc-procedure-bots/caseAssignedToBot
+    (:from :openicc-procedure-bots/CaseRecord)
+    (:to :openicc-procedure-bots/ProcedureBot)
+    (:foreign-key :openicc-procedure-bots/entityId))
 
-  (relation :openicc-procedure/botProducesRecord
-    (:from :openicc-procedure/ProcedureBot)
-    (:to :openicc-procedure/CaseRecord)
-    (:foreign-key :openicc-procedure/botId))
+  (relation :openicc-procedure-bots/botEvaluatesGate
+    (:from :openicc-procedure-bots/ProcedureBot)
+    (:to :openicc-procedure-bots/CharterGate)
+    (:foreign-key :openicc-procedure-bots/entityId))
 
-  (relation :openicc-procedure/governorOverseesBot
-    (:from :openicc-procedure/GovernorState)
-    (:to :openicc-procedure/ProcedureBot)
-    (:foreign-key :openicc-procedure/governorId))
+  (relation :openicc-procedure-bots/gateAppliedToCase
+    (:from :openicc-procedure-bots/CharterGate)
+    (:to :openicc-procedure-bots/CaseRecord)
+    (:foreign-key :openicc-procedure-bots/entityId))
 
-  (relation :openicc-procedure/governorEnforcesGate
-    (:from :openicc-procedure/GovernorState)
-    (:to :openicc-procedure/CharterGate)
-    (:foreign-key :openicc-procedure/governorId))
+  (relation :openicc-procedure-bots/quorumConvenedForCase
+    (:from :openicc-procedure-bots/ConsensusQuorum)
+    (:to :openicc-procedure-bots/CaseRecord)
+    (:foreign-key :openicc-procedure-bots/entityId))
 
-  (relation :openicc-procedure/quorumConvenesForRecord
-    (:from :openicc-procedure/ConsensusQuorum)
-    (:to :openicc-procedure/CaseRecord)
-    (:foreign-key :openicc-procedure/quorumId))
+  (relation :openicc-procedure-bots/governorMonitorsBot
+    (:from :openicc-procedure-bots/GovernorState)
+    (:to :openicc-procedure-bots/ProcedureBot)
+    (:foreign-key :openicc-procedure-bots/entityId))
 
-  (action :openicc-procedure/tick-bot
-    (:target :openicc-procedure/ProcedureBot)
+  (cross-relation :openicc-procedure-bots/openiccProcedureBotsToRepositoryAnchor
+    (:from :openicc-procedure-bots/CaseRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :openicc-procedure-bots/repositoryAnchorId))
+
+  (cross-relation :openicc-procedure-bots/openiccProcedureBotsToCanonicalParent
+    (:from :openicc-procedure-bots/CaseRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :openicc-procedure-bots/canonicalTargetId))
+
+  (action :openicc-procedure-bots/anchor-record
+    (:target :openicc-procedure-bots/CaseRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Advance the autonomous tick cycle for a procedure bot, triggering its statute analysis."))
+    (:meaning "Anchor a case record by computing and storing a SHA-256 digest of its factual assertions, fixing the source provenance for downstream gate evaluations."))
 
-  (action :openicc-procedure/anchor-record
-    (:target :openicc-procedure/CaseRecord)
+  (action :openicc-procedure-bots/convene-quorum
+    (:target :openicc-procedure-bots/ConsensusQuorum)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Anchor a case record on the chain at the current block height."))
+    (:meaning "Convene a new consensus quorum session for a case, setting the required vote threshold and recording the convening timestamp."))
 
-  (action :openicc-procedure/evaluate-gate
-    (:target :openicc-procedure/CharterGate)
+  (action :openicc-procedure-bots/evaluate-gate
+    (:target :openicc-procedure-bots/CharterGate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run a bidirectional evaluation of a charter gate against current bot outputs."))
+    (:meaning "Run the gate evaluation logic against a case record, updating the pass/fail status and validation digest."))
 
-  (action :openicc-procedure/convene-quorum
-    (:target :openicc-procedure/ConsensusQuorum)
+  (action :openicc-procedure-bots/sync-governor
+    (:target :openicc-procedure-bots/GovernorState)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Convene a new consensus quorum for a pending case record."))
+    (:meaning "Synchronise the governor state by refreshing active bot counts, open gate counts, and egress posture from the current pipeline snapshot."))
 
-  (action :openicc-procedure/sync-governor
-    (:target :openicc-procedure/GovernorState)
+  (action :openicc-procedure-bots/tick-bot
+    (:target :openicc-procedure-bots/ProcedureBot)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Synchronise the governor state with the latest bot and gate statuses."))
+    (:meaning "Execute one autonomous tick cycle for a procedure bot, advancing its analytic state and updating the last-tick timestamp."))
+
+  (action :openicc-procedure-bots/promote-execution-mode
+    (:target :openicc-procedure-bots/GovernorState)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition the governor execution mode from VALIDATE_ONLY to VALIDATE_AND_EXECUTE, requiring all fourteen charter gates to have passed."))
 
 )

@@ -11,20 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace anchorRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    blockHeight: {
-      displayName: 'BlockHeight';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    botId: {
-      displayName: 'BotId';
+    admissibilityGrade: {
+      displayName: 'AdmissibilityGrade';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    cidAnchor: {
-      displayName: 'CidAnchor';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    caseTitle: {
+      displayName: 'CaseTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,6 +41,12 @@ export namespace anchorRecord {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,20 +59,32 @@ export namespace anchorRecord {
       nullable: false;
       type: 'string';
     };
-    ledgerEntry: {
-      displayName: 'LedgerEntry';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    quorumId: {
-      displayName: 'QuorumId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    recordId: {
-      displayName: 'RecordId';
+    openedAt: {
+      displayName: 'OpenedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceCid: {
+      displayName: 'SourceCid';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    triggerType: {
+      displayName: 'TriggerType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +104,34 @@ export namespace anchorRecord {
   };
 
   /**
-   * Anchor a case record on the chain at the current block height.
+   * Anchor a case record by computing and storing a SHA-256 digest of its factual assertions, fixing the source provenance for downstream gate evaluations.
    */
   export interface Params {
-    readonly blockHeight: ActionParam.PrimitiveType<'integer'>;
+    readonly admissibilityGrade?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly botId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly cidAnchor: ActionParam.PrimitiveType<'string'>;
+    readonly caseTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ledgerEntry: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly quorumId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly openedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly recordId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceCid: ActionParam.PrimitiveType<'string'>;
+
+    readonly triggerType: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace anchorRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Anchor a case record on the chain at the current block height.
+     * Anchor a case record by computing and storing a SHA-256 digest of its factual assertions, fixing the source provenance for downstream gate evaluations.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: anchorRecord.Params,
@@ -132,29 +156,32 @@ export namespace anchorRecord {
 }
 
 /**
- * Anchor a case record on the chain at the current block height.
+ * Anchor a case record by computing and storing a SHA-256 digest of its factual assertions, fixing the source provenance for downstream gate evaluations.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} blockHeight
- * @param {ActionParam.PrimitiveType<"string">} [botId]
- * @param {ActionParam.PrimitiveType<"string">} cidAnchor
+ * @param {ActionParam.PrimitiveType<"string">} [admissibilityGrade]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} caseTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} ledgerEntry
- * @param {ActionParam.PrimitiveType<"string">} [quorumId]
- * @param {ActionParam.PrimitiveType<"string">} recordId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [openedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceCid
+ * @param {ActionParam.PrimitiveType<"string">} triggerType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface anchorRecord extends ActionDefinition<anchorRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'anchorRecord';
-    description: 'Anchor a case record on the chain at the current block height.';
+    description: 'Anchor a case record by computing and storing a SHA-256 digest of its factual assertions, fixing the source provenance for downstream gate evaluations.';
     displayName: 'Anchor Record';
     modifiedEntities: {
       CaseRecord: {

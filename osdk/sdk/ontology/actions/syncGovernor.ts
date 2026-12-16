@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncGovernor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeGates: {
-      displayName: 'ActiveGates';
+    activeBotCount: {
+      displayName: 'ActiveBotCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    consensusMode: {
-      displayName: 'ConsensusMode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -35,6 +35,12 @@ export namespace syncGovernor {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,22 +53,34 @@ export namespace syncGovernor {
       nullable: false;
       type: 'string';
     };
-    governorId: {
-      displayName: 'GovernorId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isLive: {
-      displayName: 'IsLive';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastSync: {
-      displayName: 'LastSync';
+    isEgressBlocked: {
+      displayName: 'IsEgressBlocked';
       multiplicity: false;
       nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    openGateCount: {
+      displayName: 'OpenGateCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    syncedAt: {
+      displayName: 'SyncedAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
     };
     updatedAt: {
@@ -80,26 +98,32 @@ export namespace syncGovernor {
   };
 
   /**
-   * Synchronise the governor state with the latest bot and gate statuses.
+   * Synchronise the governor state by refreshing active bot counts, open gate counts, and egress posture from the current pipeline snapshot.
    */
   export interface Params {
-    readonly activeGates: ActionParam.PrimitiveType<'integer'>;
+    readonly activeBotCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly consensusMode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorId: ActionParam.PrimitiveType<'string'>;
+    readonly isEgressBlocked?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isLive: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastSync?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly openGateCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly syncedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace syncGovernor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Synchronise the governor state with the latest bot and gate statuses.
+     * Synchronise the governor state by refreshing active bot counts, open gate counts, and egress posture from the current pipeline snapshot.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncGovernor.Params,
@@ -124,28 +148,31 @@ export namespace syncGovernor {
 }
 
 /**
- * Synchronise the governor state with the latest bot and gate statuses.
+ * Synchronise the governor state by refreshing active bot counts, open gate counts, and egress posture from the current pipeline snapshot.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} activeGates
- * @param {ActionParam.PrimitiveType<"string">} consensusMode
+ * @param {ActionParam.PrimitiveType<"integer">} activeBotCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} governorId
- * @param {ActionParam.PrimitiveType<"boolean">} isLive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSync]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEgressBlocked]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} openGateCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} syncedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface syncGovernor extends ActionDefinition<syncGovernor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncGovernor';
-    description: 'Synchronise the governor state with the latest bot and gate statuses.';
+    description: 'Synchronise the governor state by refreshing active bot counts, open gate counts, and egress posture from the current pipeline snapshot.';
     displayName: 'Sync Governor';
     modifiedEntities: {
       GovernorState: {
