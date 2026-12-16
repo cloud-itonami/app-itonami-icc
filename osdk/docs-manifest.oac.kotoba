@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-icc
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.openiccprocedurebots.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-icc")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 5617)
+    (:md/sha256 "4e388321e5cddc3bcbf1fb749a659d0914ae0b33aa21425b6bb7d2beb2166766"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 11774)
+    (:md/sha256 "4340014aac6a9b224351d392f0f8b49f31adf5520efe3f8d8cb94752343dde0a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 2053)
+    (:md/sha256 "95058b74c40d14a06eceafc6c77ee161dd148af432896690ac2855f7d6b3a507"))
+
+)

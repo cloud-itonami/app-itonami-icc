@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,20 +29,26 @@ export namespace evaluateGate {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    gateId: {
-      displayName: 'GateId';
+    gateDirection: {
+      displayName: 'GateDirection';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    gateType: {
-      displayName: 'GateType';
+    gateName: {
+      displayName: 'GateName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,29 +59,29 @@ export namespace evaluateGate {
       nullable: false;
       type: 'string';
     };
-    governorId: {
-      displayName: 'GovernorId';
+    isPassed: {
+      displayName: 'IsPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    lastEvaluatedAt: {
+      displayName: 'LastEvaluatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    isBidirectional: {
-      displayName: 'IsBidirectional';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastEvaluated: {
-      displayName: 'LastEvaluated';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    passRate: {
-      displayName: 'PassRate';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace evaluateGate {
   };
 
   /**
-   * Run a bidirectional evaluation of a charter gate against current bot outputs.
+   * Run the gate evaluation logic against a case record, updating the pass/fail status and validation digest.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateId: ActionParam.PrimitiveType<'string'>;
+    readonly gateDirection: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateType: ActionParam.PrimitiveType<'string'>;
+    readonly gateName: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isPassed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isBidirectional: ActionParam.PrimitiveType<'boolean'>;
+    readonly lastEvaluatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly lastEvaluated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly passRate: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace evaluateGate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run a bidirectional evaluation of a charter gate against current bot outputs.
+     * Run the gate evaluation logic against a case record, updating the pass/fail status and validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateGate.Params,
@@ -132,30 +148,32 @@ export namespace evaluateGate {
 }
 
 /**
- * Run a bidirectional evaluation of a charter gate against current bot outputs.
+ * Run the gate evaluation logic against a case record, updating the pass/fail status and validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gateId
- * @param {ActionParam.PrimitiveType<"string">} gateType
+ * @param {ActionParam.PrimitiveType<"string">} gateDirection
+ * @param {ActionParam.PrimitiveType<"string">} gateName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorId]
- * @param {ActionParam.PrimitiveType<"boolean">} isBidirectional
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluated]
- * @param {ActionParam.PrimitiveType<"double">} passRate
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPassed]
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastEvaluatedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface evaluateGate extends ActionDefinition<evaluateGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateGate';
-    description: 'Run a bidirectional evaluation of a charter gate against current bot outputs.';
-    displayName: 'Evaluate Charter Gate';
+    description: 'Run the gate evaluation logic against a case record, updating the pass/fail status and validation digest.';
+    displayName: 'Evaluate Gate';
     modifiedEntities: {
       CharterGate: {
         created: true;

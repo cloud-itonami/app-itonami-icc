@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,168 +34,145 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-icc under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objProcedureBot = defineObject({
-  apiName: "ProcedureBot",
-  displayName: "Procedure Bot",
-  pluralDisplayName: "Procedure Bots",
-  description: "An autonomous bot instance responsible for a specific ICC procedural function under the Rome Statute.",
-  primaryKeyPropertyApiName: "botId",
-  titlePropertyApiName: "botId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    botId: str(),
-    statuteArticle: str(),
-    iccOrgan: str(),
-    isActive: bool(),
-    lastTick: ts(),
-    governorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objStatuteArticle = defineObject({
-  apiName: "StatuteArticle",
-  displayName: "Statute Article",
-  pluralDisplayName: "Statute Articles",
-  description: "A Rome Statute article or paragraph that a bot is authorised to interpret.",
-  primaryKeyPropertyApiName: "articleId",
-  titlePropertyApiName: "articleId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    articleId: str(),
-    chapter: str(),
-    paragraph: str(),
-    isChapeau: bool(),
-    lastAmended: ts(),
-    botId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objCaseRecord = defineObject({
   apiName: "CaseRecord",
   displayName: "Case Record",
   pluralDisplayName: "Case Records",
-  description: "An immutable case record assembled by the registry bot, anchored on the chain.",
-  primaryKeyPropertyApiName: "recordId",
-  titlePropertyApiName: "recordId",
+  description: "A single criminal matter entering the ICC analytic pipeline, carrying the factual assertions, jurisdictional triggers, and admissibility posture assembled by the examiner, elements",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    recordId: str(),
-    cidAnchor: str(),
-    blockHeight: int(),
-    ledgerEntry: str(),
-    botId: str(),
-    quorumId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    caseTitle: str(),
+    sourceCid: str(),
+    triggerType: str(),
+    openedAt: ts(),
+    admissibilityGrade: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objGovernorState = defineObject({
-  apiName: "GovernorState",
-  displayName: "Governor State",
-  pluralDisplayName: "Governor States",
-  description: "The independent governor that coordinates bot execution and enforces charter gates.",
-  primaryKeyPropertyApiName: "governorId",
-  titlePropertyApiName: "governorId",
+export const objProcedureBot = defineObject({
+  apiName: "ProcedureBot",
+  displayName: "Procedure Bot",
+  pluralDisplayName: "Procedure Bots",
+  description: "An autonomous agent responsible for a specific analytic task within the ICC pipeline, mapped to one of the four ICC organs or the defence function.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    governorId: str(),
-    activeGates: int(),
-    consensusMode: str(),
-    isLive: bool(),
-    lastSync: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objConsensusQuorum = defineObject({
-  apiName: "ConsensusQuorum",
-  displayName: "Consensus Quorum",
-  pluralDisplayName: "Consensus Quorums",
-  description: "A quorum of nodes participating in the agreement plane for a given procedure.",
-  primaryKeyPropertyApiName: "quorumId",
-  titlePropertyApiName: "quorumId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    quorumId: str(),
-    backend: str(),
-    nodeCount: int(),
-    threshold: dbl(),
-    convenedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    botName: str(),
+    iccOrgan: str(),
+    statuteArticles: str(),
+    lastTickAt: ts(),
+    isRunning: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,190 +182,280 @@ export const objCharterGate = defineObject({
   apiName: "CharterGate",
   displayName: "Charter Gate",
   pluralDisplayName: "Charter Gates",
-  description: "A constitutional gate that validates bot outputs before they enter the consensus plane.",
-  primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateId",
+  description: "A governance gate that a case record must pass through before proceeding to the next pipeline stage, encoding the fourteen constitutional checks defined in the openicc charter.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    gateId: str(),
-    gateType: str(),
-    isBidirectional: bool(),
-    passRate: dbl(),
-    lastEvaluated: ts(),
-    governorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    gateName: str(),
+    gateDirection: str(),
+    lastEvaluatedAt: ts(),
+    isPassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkBotAnalysesArticle = defineLink({
-  apiName: "botAnalysesArticle",
-  one: {
-    object: objProcedureBot,
-    metadata: {
-      apiName: "analysedArticles",
-      displayName: "analysedArticles",
-      pluralDisplayName: "analysedArticles",
-      visibility: "NORMAL",
-    },
+export const objConsensusQuorum = defineObject({
+  apiName: "ConsensusQuorum",
+  displayName: "Consensus Quorum",
+  pluralDisplayName: "Consensus Quorums",
+  description: "A deliberative body convened by the assembly bot to authorise public naming under Article 112, the only quorum permitted to release identified information.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    quorumTopic: str(),
+    convenedAt: ts(),
+    requiredVotes: int(),
+    affirmativeVotes: int(),
+    isResolved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objStatuteArticle,
-    metadata: {
-      apiName: "analysingBots",
-      displayName: "analysingBots",
-      pluralDisplayName: "analysingBots",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "botId",
 });
 
-export const linkBotProducesRecord = defineLink({
-  apiName: "botProducesRecord",
-  one: {
-    object: objProcedureBot,
-    metadata: {
-      apiName: "producedRecords",
-      displayName: "producedRecords",
-      pluralDisplayName: "producedRecords",
-      visibility: "NORMAL",
-    },
+export const objGovernorState = defineObject({
+  apiName: "GovernorState",
+  displayName: "Governor State",
+  pluralDisplayName: "Governor States",
+  description: "The independent governor process that monitors all nine bots and fourteen gates, enforcing the execution-mode transition from VALIDATE_ONLY to VALIDATE_AND_EXECUTE.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    syncedAt: ts(),
+    activeBotCount: int(),
+    openGateCount: int(),
+    isEgressBlocked: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
+});
+
+export const objStatuteArticle = defineObject({
+  apiName: "StatuteArticle",
+  displayName: "Statute Article",
+  pluralDisplayName: "Statute Articles",
+  description: "A single article of the Rome Statute registered in the ontology, used to bind bots to their authorised analytic scope and to validate gate evaluations against statutory text.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    articleNumber: str(),
+    articleTitle: str(),
+    chapterNumber: int(),
+    isInForce: bool(),
+    lastAmendedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkCaseAssignedToBot = defineLink({
+  apiName: "caseAssignedToBot",
+  one: {
     object: objCaseRecord,
     metadata: {
-      apiName: "producingBot",
-      displayName: "producingBot",
-      pluralDisplayName: "producingBot",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "botId",
-});
-
-export const linkGovernorOverseesBot = defineLink({
-  apiName: "governorOverseesBot",
-  one: {
-    object: objGovernorState,
-    metadata: {
-      apiName: "overseenBots",
-      displayName: "overseenBots",
-      pluralDisplayName: "overseenBots",
+      apiName: "assignedBots",
+      displayName: "assignedBots",
+      pluralDisplayName: "assignedBots",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objProcedureBot,
     metadata: {
-      apiName: "overseeingGovernor",
-      displayName: "overseeingGovernor",
-      pluralDisplayName: "overseeingGovernor",
+      apiName: "assignedCases",
+      displayName: "assignedCases",
+      pluralDisplayName: "assignedCases",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "governorId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkGovernorEnforcesGate = defineLink({
-  apiName: "governorEnforcesGate",
+export const linkBotEvaluatesGate = defineLink({
+  apiName: "botEvaluatesGate",
   one: {
-    object: objGovernorState,
+    object: objProcedureBot,
     metadata: {
-      apiName: "enforcedGates",
-      displayName: "enforcedGates",
-      pluralDisplayName: "enforcedGates",
+      apiName: "evaluatedGates",
+      displayName: "evaluatedGates",
+      pluralDisplayName: "evaluatedGates",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCharterGate,
     metadata: {
-      apiName: "enforcingGovernor",
-      displayName: "enforcingGovernor",
-      pluralDisplayName: "enforcingGovernor",
+      apiName: "evaluatingBots",
+      displayName: "evaluatingBots",
+      pluralDisplayName: "evaluatingBots",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "governorId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkQuorumConvenesForRecord = defineLink({
-  apiName: "quorumConvenesForRecord",
+export const linkGateAppliedToCase = defineLink({
+  apiName: "gateAppliedToCase",
   one: {
-    object: objConsensusQuorum,
+    object: objCharterGate,
     metadata: {
-      apiName: "convenedRecords",
-      displayName: "convenedRecords",
-      pluralDisplayName: "convenedRecords",
+      apiName: "appliedCases",
+      displayName: "appliedCases",
+      pluralDisplayName: "appliedCases",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCaseRecord,
     metadata: {
-      apiName: "conveningQuorum",
-      displayName: "conveningQuorum",
-      pluralDisplayName: "conveningQuorum",
+      apiName: "applyingGates",
+      displayName: "applyingGates",
+      pluralDisplayName: "applyingGates",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "quorumId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const actionTickBot = defineCreateObjectAction({
-  objectType: objProcedureBot,
-  apiName: "tick-bot",
-  displayName: "Tick Bot",
-  description: "Advance the autonomous tick cycle for a procedure bot, triggering its statute analysis.",
-  status: "active",
-  parameterConfiguration: {
-    botId: reqStr(),
-    statuteArticle: reqStr(),
-    iccOrgan: reqStr(),
-    isActive: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkQuorumConvenedForCase = defineLink({
+  apiName: "quorumConvenedForCase",
+  one: {
+    object: objConsensusQuorum,
+    metadata: {
+      apiName: "convenedCases",
+      displayName: "convenedCases",
+      pluralDisplayName: "convenedCases",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objCaseRecord,
+    metadata: {
+      apiName: "conveningQuorums",
+      displayName: "conveningQuorums",
+      pluralDisplayName: "conveningQuorums",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkGovernorMonitorsBot = defineLink({
+  apiName: "governorMonitorsBot",
+  one: {
+    object: objGovernorState,
+    metadata: {
+      apiName: "monitoredBots",
+      displayName: "monitoredBots",
+      pluralDisplayName: "monitoredBots",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objProcedureBot,
+    metadata: {
+      apiName: "monitoringGovernor",
+      displayName: "monitoringGovernor",
+      pluralDisplayName: "monitoringGovernor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "openiccProcedureBotsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "openiccProcedureBotsGovernedRecords",
+      displayName: "openiccProcedureBotsGovernedRecords",
+      pluralDisplayName: "openiccProcedureBotsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCaseRecord,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "openiccProcedureBotsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "openiccProcedureBotsDomainItems",
+      displayName: "openiccProcedureBotsDomainItems",
+      pluralDisplayName: "openiccProcedureBotsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCaseRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionAnchorRecord = defineCreateObjectAction({
   objectType: objCaseRecord,
   apiName: "anchor-record",
   displayName: "Anchor Record",
-  description: "Anchor a case record on the chain at the current block height.",
+  description: "Anchor a case record by computing and storing a SHA-256 digest of its factual assertions, fixing the source provenance for downstream gate evaluations.",
   status: "active",
   parameterConfiguration: {
-    recordId: reqStr(),
-    cidAnchor: reqStr(),
-    blockHeight: reqInt(),
-    ledgerEntry: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionEvaluateGate = defineCreateObjectAction({
-  objectType: objCharterGate,
-  apiName: "evaluate-gate",
-  displayName: "Evaluate Charter Gate",
-  description: "Run a bidirectional evaluation of a charter gate against current bot outputs.",
-  status: "active",
-  parameterConfiguration: {
-    gateId: reqStr(),
-    gateType: reqStr(),
-    isBidirectional: reqBool(),
-    passRate: reqDbl(),
+    entityId: reqStr(),
+    caseTitle: reqStr(),
+    sourceCid: reqStr(),
+    triggerType: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -398,13 +468,32 @@ export const actionConveneQuorum = defineCreateObjectAction({
   objectType: objConsensusQuorum,
   apiName: "convene-quorum",
   displayName: "Convene Quorum",
-  description: "Convene a new consensus quorum for a pending case record.",
+  description: "Convene a new consensus quorum session for a case, setting the required vote threshold and recording the convening timestamp.",
   status: "active",
   parameterConfiguration: {
-    quorumId: reqStr(),
-    backend: reqStr(),
-    nodeCount: reqInt(),
-    threshold: reqDbl(),
+    entityId: reqStr(),
+    quorumTopic: reqStr(),
+    convenedAt: reqTs(),
+    requiredVotes: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionEvaluateGate = defineCreateObjectAction({
+  objectType: objCharterGate,
+  apiName: "evaluate-gate",
+  displayName: "Evaluate Gate",
+  description: "Run the gate evaluation logic against a case record, updating the pass/fail status and validation digest.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    gateName: reqStr(),
+    gateDirection: reqStr(),
+    lastEvaluatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -417,13 +506,51 @@ export const actionSyncGovernor = defineCreateObjectAction({
   objectType: objGovernorState,
   apiName: "sync-governor",
   displayName: "Sync Governor",
-  description: "Synchronise the governor state with the latest bot and gate statuses.",
+  description: "Synchronise the governor state by refreshing active bot counts, open gate counts, and egress posture from the current pipeline snapshot.",
   status: "active",
   parameterConfiguration: {
-    governorId: reqStr(),
-    activeGates: reqInt(),
-    consensusMode: reqStr(),
-    isLive: reqBool(),
+    entityId: reqStr(),
+    syncedAt: reqTs(),
+    activeBotCount: reqInt(),
+    openGateCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionTickBot = defineCreateObjectAction({
+  objectType: objProcedureBot,
+  apiName: "tick-bot",
+  displayName: "Tick Bot",
+  description: "Execute one autonomous tick cycle for a procedure bot, advancing its analytic state and updating the last-tick timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    botName: reqStr(),
+    iccOrgan: reqStr(),
+    statuteArticles: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPromoteExecutionMode = defineCreateObjectAction({
+  objectType: objGovernorState,
+  apiName: "promote-execution-mode",
+  displayName: "Promote Execution Mode",
+  description: "Transition the governor execution mode from VALIDATE_ONLY to VALIDATE_AND_EXECUTE, requiring all fourteen charter gates to have passed.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    syncedAt: reqTs(),
+    activeBotCount: reqInt(),
+    openGateCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -17,29 +17,39 @@ import type {
 
 export namespace ConsensusQuorum {
   export type PropertyKeys =
-    | 'backend'
+    | 'affirmativeVotes'
+    | 'canonicalTargetId'
     | 'convenedAt'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'nodeCount'
-    | 'quorumId'
-    | 'threshold'
+    | 'isResolved'
+    | 'ontologyVerificationState'
+    | 'quorumTopic'
+    | 'repositoryAnchorId'
+    | 'requiredVotes'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly convenedRecords: CaseRecord.ObjectSet;
+    readonly convenedCases: CaseRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Backend'
+     *   display name: 'AffirmativeVotes'
      */
-    readonly backend: $PropType['string'] | undefined;
+    readonly affirmativeVotes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +71,12 @@ export namespace ConsensusQuorum {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +89,33 @@ export namespace ConsensusQuorum {
     /**
      *   property status: active
      *
-     *   display name: 'NodeCount'
+     *   display name: 'IsResolved'
      */
-    readonly nodeCount: $PropType['integer'] | undefined;
+    readonly isResolved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuorumId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly quorumId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Threshold'
+     *   display name: 'QuorumTopic'
      */
-    readonly threshold: $PropType['double'] | undefined;
+    readonly quorumTopic: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequiredVotes'
+     */
+    readonly requiredVotes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +149,16 @@ export interface ConsensusQuorum extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ConsensusQuorum';
-  primaryKeyApiName: 'quorumId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ConsensusQuorum.ObjectSet;
     props: ConsensusQuorum.Props;
     linksType: ConsensusQuorum.Links;
     strictProps: ConsensusQuorum.StrictProps;
-    requiredProps: 'quorumId';
+    requiredProps: 'entityId';
     apiName: 'ConsensusQuorum';
-    description: 'A quorum of nodes participating in the agreement plane for a given procedure.';
+    description: 'A deliberative body convened by the assembly bot to authorise public naming under Article 112, the only quorum permitted to release identified information.';
     displayName: 'Consensus Quorum';
     icon: {
       type: 'blueprint';
@@ -139,24 +167,30 @@ export interface ConsensusQuorum extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      convenedRecords: $ObjectMetadata.Link<CaseRecord, true>;
+      convenedCases: $ObjectMetadata.Link<CaseRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'quorumId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Backend'
+       *   display name: 'AffirmativeVotes'
        */
-      backend: $PropertyDef<'string', 'nullable', 'single'>;
+      affirmativeVotes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,6 +212,12 @@ export interface ConsensusQuorum extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +230,33 @@ export interface ConsensusQuorum extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NodeCount'
+       *   display name: 'IsResolved'
        */
-      nodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuorumId'
+       *   display name: 'OntologyVerificationState'
        */
-      quorumId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Threshold'
+       *   display name: 'QuorumTopic'
        */
-      threshold: $PropertyDef<'double', 'nullable', 'single'>;
+      quorumTopic: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequiredVotes'
+       */
+      requiredVotes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +272,7 @@ export interface ConsensusQuorum extends $ObjectTypeDefinition {
     };
     rid: 'ri.ConsensusQuorum';
     status: 'ACTIVE';
-    titleProperty: 'quorumId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +282,7 @@ export const ConsensusQuorum = {
   type: 'object',
   apiName: 'ConsensusQuorum',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'quorumId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ConsensusQuorum',

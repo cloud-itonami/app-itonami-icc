@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProcedureBot } from './ProcedureBot.js';
+import type { CharterGate } from './CharterGate.js';
 import type { ConsensusQuorum } from './ConsensusQuorum.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,43 +21,49 @@ import type {
 
 export namespace CaseRecord {
   export type PropertyKeys =
-    | 'blockHeight'
-    | 'botId'
-    | 'cidAnchor'
+    | 'admissibilityGrade'
+    | 'canonicalTargetId'
+    | 'caseTitle'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ledgerEntry'
-    | 'quorumId'
-    | 'recordId'
+    | 'ontologyVerificationState'
+    | 'openedAt'
+    | 'repositoryAnchorId'
+    | 'sourceCid'
+    | 'triggerType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly conveningQuorum: $SingleLinkAccessor<ConsensusQuorum>;
-    readonly producingBot: $SingleLinkAccessor<ProcedureBot>;
+    readonly applyingGates: $SingleLinkAccessor<CharterGate>;
+    readonly assignedBots: ProcedureBot.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly conveningQuorums: $SingleLinkAccessor<ConsensusQuorum>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlockHeight'
+     *   display name: 'AdmissibilityGrade'
      */
-    readonly blockHeight: $PropType['integer'] | undefined;
+    readonly admissibilityGrade: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BotId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly botId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CidAnchor'
+     *   display name: 'CaseTitle'
      */
-    readonly cidAnchor: $PropType['string'] | undefined;
+    readonly caseTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,6 +79,12 @@ export namespace CaseRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +97,33 @@ export namespace CaseRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LedgerEntry'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ledgerEntry: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuorumId'
+     *   display name: 'OpenedAt'
      */
-    readonly quorumId: $PropType['string'] | undefined;
+    readonly openedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceCid'
+     */
+    readonly sourceCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TriggerType'
+     */
+    readonly triggerType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +157,16 @@ export interface CaseRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CaseRecord';
-  primaryKeyApiName: 'recordId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CaseRecord.ObjectSet;
     props: CaseRecord.Props;
     linksType: CaseRecord.Links;
     strictProps: CaseRecord.StrictProps;
-    requiredProps: 'recordId';
+    requiredProps: 'entityId';
     apiName: 'CaseRecord';
-    description: 'An immutable case record assembled by the registry bot, anchored on the chain.';
+    description: 'A single criminal matter entering the ICC analytic pipeline, carrying the factual assertions, jurisdictional triggers, and admissibility posture assembled by the examiner, elements';
     displayName: 'Case Record';
     icon: {
       type: 'blueprint';
@@ -148,37 +175,40 @@ export interface CaseRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      conveningQuorum: $ObjectMetadata.Link<ConsensusQuorum, false>;
-      producingBot: $ObjectMetadata.Link<ProcedureBot, false>;
+      applyingGates: $ObjectMetadata.Link<CharterGate, false>;
+      assignedBots: $ObjectMetadata.Link<ProcedureBot, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      conveningQuorums: $ObjectMetadata.Link<ConsensusQuorum, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'recordId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BlockHeight'
+       *   display name: 'AdmissibilityGrade'
        */
-      blockHeight: $PropertyDef<'integer', 'nullable', 'single'>;
+      admissibilityGrade: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BotId'
+       *   display name: 'CanonicalTargetId'
        */
-      botId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CidAnchor'
+       *   display name: 'CaseTitle'
        */
-      cidAnchor: $PropertyDef<'string', 'nullable', 'single'>;
+      caseTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,6 +224,12 @@ export interface CaseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +242,33 @@ export interface CaseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LedgerEntry'
+       *   display name: 'OntologyVerificationState'
        */
-      ledgerEntry: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuorumId'
+       *   display name: 'OpenedAt'
        */
-      quorumId: $PropertyDef<'string', 'nullable', 'single'>;
+      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordId'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceCid'
+       */
+      sourceCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TriggerType'
+       */
+      triggerType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +284,7 @@ export interface CaseRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.CaseRecord';
     status: 'ACTIVE';
-    titleProperty: 'recordId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +294,7 @@ export const CaseRecord = {
   type: 'object',
   apiName: 'CaseRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'recordId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CaseRecord',

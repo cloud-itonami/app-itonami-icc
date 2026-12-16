@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcedureBot } from './ProcedureBot.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +16,49 @@ import type {
 
 export namespace StatuteArticle {
   export type PropertyKeys =
-    | 'articleId'
-    | 'botId'
-    | 'chapter'
+    | 'articleNumber'
+    | 'articleTitle'
+    | 'canonicalTargetId'
+    | 'chapterNumber'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isChapeau'
-    | 'lastAmended'
-    | 'paragraph'
+    | 'isInForce'
+    | 'lastAmendedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly analysingBots: $SingleLinkAccessor<ProcedureBot>;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArticleId'
+     *   display name: 'ArticleNumber'
      */
-    readonly articleId: $PropType['string'];
+    readonly articleNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BotId'
+     *   display name: 'ArticleTitle'
      */
-    readonly botId: $PropType['string'] | undefined;
+    readonly articleTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Chapter'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chapter: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChapterNumber'
+     */
+    readonly chapterNumber: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -68,6 +74,12 @@ export namespace StatuteArticle {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +92,27 @@ export namespace StatuteArticle {
     /**
      *   property status: active
      *
-     *   display name: 'IsChapeau'
+     *   display name: 'IsInForce'
      */
-    readonly isChapeau: $PropType['boolean'] | undefined;
+    readonly isInForce: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAmended'
+     *   display name: 'LastAmendedAt'
      */
-    readonly lastAmended: $PropType['timestamp'] | undefined;
+    readonly lastAmendedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Paragraph'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly paragraph: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +146,16 @@ export interface StatuteArticle extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'StatuteArticle';
-  primaryKeyApiName: 'articleId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: StatuteArticle.ObjectSet;
     props: StatuteArticle.Props;
     linksType: StatuteArticle.Links;
     strictProps: StatuteArticle.StrictProps;
-    requiredProps: 'articleId';
+    requiredProps: 'entityId';
     apiName: 'StatuteArticle';
-    description: 'A Rome Statute article or paragraph that a bot is authorised to interpret.';
+    description: 'A single article of the Rome Statute registered in the ontology, used to bind bots to their authorised analytic scope and to validate gate evaluations against statutory text.';
     displayName: 'Statute Article';
     icon: {
       type: 'blueprint';
@@ -146,36 +164,40 @@ export interface StatuteArticle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      analysingBots: $ObjectMetadata.Link<ProcedureBot, false>;
-    };
+    links: {};
     pluralDisplayName: '';
-    primaryKeyApiName: 'articleId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArticleId'
+       *   display name: 'ArticleNumber'
        */
-      articleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      articleNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BotId'
+       *   display name: 'ArticleTitle'
        */
-      botId: $PropertyDef<'string', 'nullable', 'single'>;
+      articleTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Chapter'
+       *   display name: 'CanonicalTargetId'
        */
-      chapter: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChapterNumber'
+       */
+      chapterNumber: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,6 +213,12 @@ export interface StatuteArticle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +231,27 @@ export interface StatuteArticle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsChapeau'
+       *   display name: 'IsInForce'
        */
-      isChapeau: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isInForce: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAmended'
+       *   display name: 'LastAmendedAt'
        */
-      lastAmended: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastAmendedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Paragraph'
+       *   display name: 'OntologyVerificationState'
        */
-      paragraph: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +267,7 @@ export interface StatuteArticle extends $ObjectTypeDefinition {
     };
     rid: 'ri.StatuteArticle';
     status: 'ACTIVE';
-    titleProperty: 'articleId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +277,7 @@ export const StatuteArticle = {
   type: 'object',
   apiName: 'StatuteArticle',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'articleId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.StatuteArticle',
