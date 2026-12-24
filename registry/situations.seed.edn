@@ -29,24 +29,26 @@
 
  :registry/entries
  [{:situation/id :uganda            :situation/opened "2004-07-29" :situation/trigger :state-referral
-   :situation/referred "2003-12"}
+   :situation/referred "2004-01" :situation/concluded "2023-12-01"}
   {:situation/id :drc               :situation/opened "2004-06-23" :situation/trigger :state-referral
    :situation/referred "2004-03"}
   {:situation/id :darfur-sudan      :situation/opened "2005-06-06" :situation/trigger :security-council-referral
    :situation/instrument "UNSC Resolution 1593 (2005)"
    :situation/note "13(b) route — Sudan is not a State Party, and Article 12(2) does not apply"}
   {:situation/id :car-i             :situation/opened "2007-05-22" :situation/trigger :state-referral
-   :situation/referred "2004-12"}
+   :situation/referred "2004-12" :situation/concluded "2022-12-16"}
   {:situation/id :kenya             :situation/opened "2010-03-31" :situation/trigger :proprio-motu
-   :situation/note "first Article 15 authorisation by a Pre-Trial Chamber"}
+   :situation/note "first Article 15 authorisation by a Pre-Trial Chamber"
+   :situation/concluded "2023-11-27"}
   {:situation/id :libya             :situation/opened "2011-03-03" :situation/trigger :security-council-referral
    :situation/instrument "UNSC Resolution 1970 (2011)"}
   {:situation/id :cote-divoire      :situation/opened "2011-10-03" :situation/trigger :proprio-motu}
   {:situation/id :mali              :situation/opened "2013-01-16" :situation/trigger :state-referral
    :situation/referred "2012-07"}
   {:situation/id :car-ii            :situation/opened "2014-09-24" :situation/trigger :state-referral
-   :situation/referred "2014-06"}
-  {:situation/id :georgia           :situation/opened "2016-01-27" :situation/trigger :proprio-motu}
+   :situation/referred "2014-05" :situation/concluded "2022-12-16"}
+  {:situation/id :georgia           :situation/opened "2016-01-27" :situation/trigger :proprio-motu
+   :situation/concluded "2022-12-16"}
   {:situation/id :burundi           :situation/trigger :proprio-motu
    :situation/opened :unverified
    :situation/note "trigger recorded as :proprio-motu in the Court's own summary; the secondary source said state referral and is NOT relied on. UNVERIFIED — reconcile before any use."}
@@ -59,9 +61,13 @@
   {:situation/id :venezuela-i       :situation/opened "2021-11-04" :situation/trigger :state-referral
    :situation/note "referred by a group of States Parties. UNVERIFIED."}
   {:situation/id :philippines       :situation/trigger :proprio-motu :situation/opened :unverified
-   :situation/note "the Philippines withdrew from the Statute in 2019; jurisdiction over conduct during membership survives under Article 127(2). UNVERIFIED."}
+   :situation/state-withdrawal-effective "2019-03-17"
+   :situation/note "the Court gives its jurisdiction as 2011-11-01 to 2019-03-16; the withdrawal took effect on 2019-03-17. UNVERIFIED."}
   {:situation/id :ukraine           :situation/trigger :state-referral :situation/opened :unverified
    :situation/note "referred by a large group of States Parties; Ukraine had lodged Article 12(3) declarations. UNVERIFIED."}
+  {:situation/id :lithuania-belarus :situation/trigger :state-referral :situation/opened :unverified
+   :situation/referred "2024-09-30"
+   :situation/note "the Prosecutor announced the decision to investigate on 2026-03-12. UNVERIFIED."}
   {:situation/id :nigeria           :situation/phase :preliminary-examination :situation/opened :unverified}]
 
  ;; Closed preliminary examinations. Recorded because their ABSENCE from the
@@ -73,6 +79,26 @@
  [:bolivia :colombia :congo-ii :gabon :guinea :honduras :iraq-uk
   :comoros-registered-vessels :greece-registered-vessels
   :cambodia-registered-vessels :south-korea :venezuela-ii]
+
+ ;; The Court's own pages, read once and compared with the entries above (AWAI-4187).
+ ;; A comparison is not a verification: every entry stays :unverified-seed until
+ ;; it is reconciled one by one. Figures carry their date and page or they are
+ ;; not used. The digest is of the page as fetched.
+ :registry/court-snapshot
+ {:retrieved "2026-12-25"
+  :states-parties
+  {:count 125
+   :url "https://asp.icc-cpi.int/states-parties"
+   :sha256 "596500f61c56ed8cecd42c76bad70e0a3d34b47acb6fb52e3b0e6e402664220c"}
+  :investigations
+  {:ongoing 13 :concluded 5
+   :url "https://www.icc-cpi.int/situations-under-investigations"
+   :sha256 "633d1acfa8ebcd0606198fab912930a19b4d07e37fa828908dd3260ffb1db0fc"}
+  :corrected
+  ["uganda: referred 2004-01, was 2003-12"
+   "car-ii: referred 2014-05, was 2014-06"
+   "uganda, car-i, kenya, car-ii, georgia: concluded"
+   "lithuania-belarus: was missing"]}
 
  ;; Figures the UNIC page states, kept ONLY as a record of what the requesting
  ;; source said. Both are stale and neither may be cited.

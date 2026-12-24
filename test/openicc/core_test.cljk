@@ -588,6 +588,146 @@
       (testing "the draft is refused too — a document naming people is not composed off a held dossier"
         (is (false? (:drafted? (core/draft d {:at at :hash-fn hash-fn}))))))))
 
+;; ---------------------------------------------------------------------------
+;; G2 end to end: an unverified article never leaves (AWAI-4187, ZB12-036)
+;; ---------------------------------------------------------------------------
+
+(defn with-registry-status
+  "Run `f` with a registry that carries exactly the articles the good dossier
+  cites, each with the status `(status article)`. The governor, the citation
+  check and `statute/verified?` stay the real ones, unlike `verified-registry`,
+  which replaces the check. (The shipped registry has no entry of its own for
+  \"7\", \"7(1)\" or \"53(1)(c)\", so it cannot serve as the positive control.)"
+  [status f]
+  (with-redefs [statute/by-article-ref
+                (fn [a] (when (some #{a} all-cites) {:registry/status (status a)}))]
+    (f)))
+
+(defn- send-it
+  "certify, then dispatch, as a node would. Returns what was sent and why not."
+  [dossier]
+  (let [sent (atom [])
+        lease {:owner "me" :expires-at "2099-01-01T00:00:00Z"}
+        ctx {:node-id "me" :now at :hash-fn hash-fn :node-count 3
+             :quorum-met? (constantly true)
+             :dispatch-fn (fn [d] (swap! sent conj d) :sent)}
+        cid (assembly/dossier-cid hash-fn dossier)
+        ballots (mapv #(assembly/ballot {:signer % :dossier-cid cid :admitted? true :at at})
+                      ["a" "b" "c"])
+        certified (tick/run-tick {:phase :certify :dossier dossier :ledger []
+                                  :ballots ballots :lease lease} ctx)
+        dispatched (tick/run-tick {:phase :dispatch :dossier (:dossier certified)
+                                   :ledger (:ledger certified) :lease lease} ctx)]
+    {:sent (count @sent)
+     :certify-halt (get-in certified [:halt-reason :halt])
+     :dispatch-halt (get-in dispatched [:halt-reason :halt])
+     :ledger (mapv :ledger/kind (:ledger certified))
+     :refusals (mapv (juxt :gate/id :refusal/reason)
+                     (:refusals (gov/admit (:dossier certified) at)))
+     :drafted? (:drafted? (core/draft (:dossier certified) {:at at :hash-fn hash-fn}))}))
+
+(deftest an-unverified-article-is-never-published
+  (testing "positive control: with every article verified this very path does send"
+    (is (= {:sent 1 :certify-halt nil :dispatch-halt nil :ledger [:commit] :refusals [] :drafted? true}
+           (with-registry-status (constantly :verified) #(send-it (good-dossier))))))
+  (testing "the registry as shipped: held, not drafted, not sent, and G2 is the only reason"
+    (is (= {:sent 0 :certify-halt :governor-refused :dispatch-halt :governor-refused
+            :ledger [:hold] :refusals [[:G2 :unverified-citation]] :drafted? false}
+           (send-it (good-dossier)))))
+  (testing "one unverified article among verified ones is enough, whichever it is"
+    (doseq [article all-cites
+            status [:unverified-seed nil :Verified "verified"]]
+      (is (= [0 [[:G2 :unverified-citation]] false]
+             ((juxt :sent :refusals :drafted?)
+              (with-registry-status #(if (= article %) status :verified)
+                #(send-it (good-dossier)))))
+          (str article " " (pr-str status)))))
+  (testing "an article the registry does not carry is not verified either"
+    (is (= [0 [[:G2 :unverified-citation]]]
+           ((juxt :sent :refusals)
+            (with-registry-status (constantly :verified)
+              #(send-it (assoc-in (good-dossier) [:dossier/findings :interests :finding/cites]
+                                  ["53(1)(c)" "99(9)"]))))))))
+
+;; ---------------------------------------------------------------------------
+;; Temporal window at its boundaries (AWAI-4187, ZB12-037)
+;; ---------------------------------------------------------------------------
+
+(deftest conduct-is-judged-to-the-day-at-the-statutes-entry-into-force
+  (doseq [[day expected] {"2002-06-30" false "2002-07-01" true "2002-07-02" true
+                          "2002-06-30T23:59:59Z" false "2002-07-01T00:00:00Z" true}]
+    (is (= expected (jurisdiction/within-temporal? {:conduct-from day})) day)
+    (is (= (not expected)
+           (contains? (refused-gates (assoc (good-dossier) :dossier/conduct-window {:from day})) :G10))
+        day))
+  (testing "and at a later State's own"
+    (is (false? (jurisdiction/within-temporal? {:conduct-from "2011-10-31" :state-entry-into-force "2011-11-01"})))
+    (is (true? (jurisdiction/within-temporal? {:conduct-from "2011-11-01" :state-entry-into-force "2011-11-01"}))))
+  (testing "Article 11(1): no declaration reaches behind the Statute"
+    (is (= "2002-07-01" (jurisdiction/temporal-floor {:art-12-3-declaration-from "2001-01-01"})))
+    (is (false? (jurisdiction/within-temporal? {:conduct-from "2002-06-30"
+                                                :art-12-3-declaration-from "2001-01-01"})))))
+
+(deftest a-date-that-cannot-be-read-is-never-in-range
+  (doseq [bad ["2002-6-30" "2002" "June 2002" "30/06/2002" "2002-13-01" "2002-07-00" "" 20020701 :unverified]]
+    (is (= :indeterminate (jurisdiction/within-temporal? {:conduct-from bad})) (pr-str bad))
+    (is (= :indeterminate (jurisdiction/within-temporal? {:conduct-from "2019-01-01"
+                                                          :state-entry-into-force bad})) (pr-str bad))
+    (is (= :indeterminate (jurisdiction/within-temporal? {:conduct-from "2019-01-01"
+                                                          :state-withdrawal-effective bad})) (pr-str bad))
+    (doseq [k [:from :state-entry-into-force :state-withdrawal-effective]]
+      (is (contains? (refused-gates (assoc-in (good-dossier) [:dossier/conduct-window k] bad)) :G10)
+          (pr-str k bad)))))
+
+(deftest a-withdrawal-takes-effect-one-year-after-notification
+  (is (nil? (statute/withdrawal-effective {})))
+  (is (= "2019-03-17" (statute/withdrawal-effective {:state-withdrawal-notified "2018-03-17"})))
+  (testing "a later date in the notification counts, an earlier one does not"
+    (is (= "2020-01-01" (statute/withdrawal-effective {:state-withdrawal-notified "2018-03-17"
+                                                       :state-withdrawal-effective "2020-01-01"})))
+    (is (= "2019-03-17" (statute/withdrawal-effective {:state-withdrawal-notified "2018-03-17"
+                                                       :state-withdrawal-effective "2018-06-01"})))))
+
+(deftest a-withdrawal-closes-the-window-to-the-day
+  (let [base {:situation-id :s :crime :crimes-against-humanity :trigger :state-referral
+              :territory-state-party? true :state-entry-into-force "2011-11-01"
+              :state-withdrawal-notified "2018-03-17"
+              :under-consideration-since "2018-02-08"}
+        verdict (fn [m] (:finding/verdict (jurisdiction/assess (merge base m) {:at at})))]
+    (is (= :affirmative (verdict {:conduct-from "2019-03-16"})) "last day of membership")
+    (is (= :negative (verdict {:conduct-from "2019-03-17"})) "the withdrawal is in effect")
+    (is (= :negative (verdict {:conduct-from "2020-01-01"})))
+    (testing "between notification and effect the State is still a Party"
+      (is (= :affirmative (verdict {:conduct-from "2018-03-18"}))))
+    (testing "Article 127(2): under consideration before the effective day, and not on it"
+      (is (= :affirmative (verdict {:conduct-from "2016-07-01" :under-consideration-since "2019-03-16"})))
+      (is (= :indeterminate (verdict {:conduct-from "2016-07-01" :under-consideration-since "2019-03-17"})))
+      (is (= :indeterminate (verdict {:conduct-from "2016-07-01" :under-consideration-since nil}))
+          "taking it up for the first time afterwards is a person's decision"))
+    (testing "a notified withdrawal that is not in effect yet changes nothing"
+      (is (= :affirmative (verdict {:conduct-from "2020-01-01" :under-consideration-since nil
+                                    :state-withdrawal-notified "2026-01-01"}))))
+    (testing "a later Article 12(3) declaration is not answered with a confident no"
+      (is (= :indeterminate (verdict {:conduct-from "2020-01-01" :art-12-3-declaration? true}))))
+    (testing "a Security Council referral does not rest on membership"
+      (is (= :affirmative (verdict {:conduct-from "2020-01-01" :trigger :security-council-referral}))))
+    (testing "the finding cites Article 127, so G2 has to vouch for it too"
+      (is (some #{"127"} (:finding/cites (jurisdiction/assess (assoc base :conduct-from "2019-03-16") {:at at}))))
+      (is (some? (statute/by-article-ref "127"))))))
+
+(deftest the-governor-sees-the-withdrawal-of-a-built-dossier
+  (let [g10 (fn [m] (->> (gov/admit (core/build-dossier
+                                     (merge {:situation-id :s :crime :war-crimes :trigger :state-referral
+                                             :territory-state-party? true
+                                             :state-entry-into-force "2011-11-01"
+                                             :state-withdrawal-notified "2018-03-17"} m)
+                                     {:at at :inference-endpoint "murakumo-main"}) at)
+                         :refusals (filter #(= :G10 (:gate/id %))) (map :refusal/reason)))]
+    (is (= [] (g10 {:conduct-from "2019-03-16"})))
+    (is (= [:after-withdrawal] (g10 {:conduct-from "2019-03-17"})))
+    (is (= [:unreadable-date] (g10 {:conduct-from "2019-03-16" :state-withdrawal-notified "March 2018"})))
+    (is (= [] (g10 {:conduct-from "2020-01-01" :trigger :security-council-referral})))))
+
 (deftest the-statute-registry-ships-unverified-and-says-so
   (is (not-any? statute/verified? statute/crimes))
   (is (= 4 (count statute/crimes)))

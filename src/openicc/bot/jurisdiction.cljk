@@ -6,7 +6,7 @@
   else established (which State, which dates, which trigger); the answer follows
   from the Statute. No model is consulted, so no model can be wrong about it.
 
-  Three traps this function exists to avoid, each of which produces a confident
+  Five traps this function exists to avoid, each of which produces a confident
   wrong answer rather than an error:
 
   1. **A Security Council referral does not need Article 12(2).** Applying the
@@ -19,29 +19,66 @@
   3. **Aggression is not symmetric with the other three crimes.** The Kampala
      regime excludes nationals and territory of States that have not ratified
      the amendments, and 15bis/15ter route differently. Treating aggression
-     like Article 7 reaches people the Court cannot reach."
+     like Article 7 reaches people the Court cannot reach.
+  4. **The window has two ends.** Once a withdrawal takes effect (Article 127)
+     later conduct in that State is out of reach again.
+  5. **No declaration reaches behind the Statute.** Article 11(1) is absolute:
+     an Article 12(3) declaration may precede the State's accession, never
+     2002-07-01."
   (:require [openicc.record :as rec]
             [openicc.statute :as statute]))
 
-(defn- later [a b]
-  (cond (nil? a) b (nil? b) a
-        (neg? (compare (str a) (str b))) b :else a))
+(defn- before? [a b] (neg? (compare a b)))
 
 (defn temporal-floor
-  "The earliest date conduct may bear for this situation: the Statute's own
+  "The earliest day conduct may bear for this situation: the Statute's own
   entry into force, or the State's, whichever is later. An Article 12(3)
-  declaration may reach back before accession, so it is honoured when present."
+  declaration may reach back before accession, so it replaces the State's date
+  when present, but not the Statute's. nil when the recorded date is unreadable."
   [{:keys [state-entry-into-force art-12-3-declaration-from]}]
-  (or art-12-3-declaration-from
-      (later (:test/floor statute/temporal) state-entry-into-force)))
+  (let [floor (:test/floor statute/temporal)
+        state (if (some? art-12-3-declaration-from)
+                art-12-3-declaration-from
+                state-entry-into-force)
+        day   (statute/iso-day state)]
+    (cond (nil? state)        floor
+          (nil? day)          nil
+          (before? day floor) floor
+          :else               day)))
+
+(defn withdrawal-end
+  "First day outside the window under Article 127, nil when there is no upper
+  end, :unreadable when a withdrawal is recorded without a readable date. A
+  Security Council referral does not rest on the State being a Party, so a
+  withdrawal does not end it."
+  [{:keys [trigger] :as situation}]
+  (when-not (= :security-council-referral trigger)
+    (statute/withdrawal-effective situation)))
 
 (defn within-temporal?
-  [{:keys [conduct-from] :as situation}]
-  (let [floor (temporal-floor situation)]
-    (cond
-      (nil? conduct-from) :indeterminate
-      (neg? (compare (str conduct-from) (str floor))) false
-      :else true)))
+  "true, false or :indeterminate. `at` is the caller's clock value.
+
+  Conduct during membership survives a withdrawal (Article 127(2)) for a matter
+  the Court already had under consideration. Whether the Court may take up such
+  a matter for the first time after the withdrawal took effect is a question of
+  interpretation the text does not settle; that answer is :indeterminate, and a
+  person decides."
+  ([situation] (within-temporal? situation nil))
+  ([{:keys [conduct-from art-12-3-declaration? under-consideration-since] :as situation} at]
+   (let [floor (temporal-floor situation)
+         day   (statute/iso-day conduct-from)
+         end   (withdrawal-end situation)
+         since (statute/iso-day under-consideration-since)
+         today (statute/iso-day at)]
+     (cond
+       (or (nil? day) (nil? floor)) :indeterminate
+       (before? day floor)          false
+       (nil? end)                   true
+       (= :unreadable end)          :indeterminate
+       (not (before? day end))      (if art-12-3-declaration? :indeterminate false)
+       (and since (before? since end)) true
+       (and today (before? today end)) true
+       :else                        :indeterminate))))
 
 (defn preconditions-satisfied
   "Article 12(2)/(3). Returns the id of the limb that carries it, or nil.
@@ -70,7 +107,8 @@
   "The whole Article 11-13 question. Returns a finding; publishes nothing."
   [{:keys [situation-id crime trigger] :as situation} {:keys [at]}]
   (let [trig      (statute/trigger trigger)
-        temporal  (within-temporal? situation)
+        temporal  (within-temporal? situation at)
+        end       (withdrawal-end situation)
         needs-12? (get trig :trigger/requires-art-12-2? true)
         limb      (preconditions-satisfied situation)
         aggr-ok?  (or (not= :aggression crime) (aggression-reachable? situation))
@@ -78,6 +116,7 @@
                     limb      (conj (:precondition/article
                                      (first (filter #(= limb (:precondition/id %))
                                                     statute/preconditions))))
+                    end       (conj "127")
                     (= :aggression crime) (conj "8bis"))
         verdict   (cond
                     (nil? trig)               :negative
@@ -101,6 +140,7 @@
              "; Article 12(2) not required for a Security Council referral")
            "; temporal floor " (temporal-floor situation)
            ", conduct from " (pr-str (:conduct-from situation))
+           (when end (str "; Article 127 withdrawal effective " (pr-str end)))
            (when (= :aggression crime)
              (str "; Kampala reachability " (pr-str aggr-ok?))))})))
 

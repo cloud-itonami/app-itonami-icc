@@ -34,6 +34,37 @@
       (js/process.exit 1))
     (println (str "charter: " (count implemented) " gates, manifest and governor agree"))))
 
+(defn check-situations-registry!
+  "The seed file is data nothing in `src/` loads, so nothing else would notice
+  if an entry promoted itself, a figure lost its date or page, or the 2016 UNIC
+  figures became citable (AWAI-4187, ZB12-009)."
+  []
+  (let [r (edn/read-string (fs/readFileSync "registry/situations.seed.edn" "utf8"))
+        entries (:registry/entries r)
+        snap (:registry/court-snapshot r)
+        unic (:registry/unic-2016-figures r)
+        concluded (count (filter :situation/concluded entries))
+        examined (count (filter :situation/phase entries))
+        problems
+        (cond-> []
+          (not= :unverified-seed (:registry/status r)) (conj "the registry promoted itself")
+          (some :registry/status entries) (conj "an entry carries its own status")
+          (not= :stale-do-not-cite (:status unic)) (conj "the 2016 UNIC figures are citable")
+          (not (neg? (compare (:as-of unic) (:retrieved snap)))) (conj "the UNIC figures are not older than the snapshot")
+          (= (:states-parties unic) (get-in snap [:states-parties :count])) (conj "the snapshot repeats the UNIC count")
+          (not-every? (fn [k] (and (re-matches #"https://(asp|www)\.icc-cpi\.int/.+" (str (get-in snap [k :url])))
+                                   (re-matches #"[0-9a-f]{64}" (str (get-in snap [k :sha256])))))
+                      [:states-parties :investigations])
+          (conj "a figure has no page of the Court or no digest")
+          (not= concluded (get-in snap [:investigations :concluded])) (conj (str concluded " entries concluded"))
+          (not= (- (count entries) concluded examined) (get-in snap [:investigations :ongoing]))
+          (conj (str (- (count entries) concluded examined) " entries ongoing"))
+          (not= (count entries) (count (distinct (map :situation/id entries)))) (conj "duplicate situation"))]
+    (when (seq problems)
+      (println "registry/situations.seed.edn:" (pr-str problems))
+      (js/process.exit 1))
+    (println (str "registry: " (count entries) " situations agree with the Court's page as of " (:retrieved snap)))))
+
 (defmethod t/report [:cljs.test/default :end-run-tests] [m]
   (println)
   (println (str "openicc — " (:test m) " tests, " (:pass m) " assertions passed, "
@@ -47,6 +78,7 @@
     (js/process.exit 3)))
 
 (check-manifest-matches-charter!)
+(check-situations-registry!)
 
 ;; NOT run here: the inga-seam suite at test-inga/openicc/chain_inga_test.cljk.
 ;; It tests the seam to the real `inga` consensus provider, so it needs
