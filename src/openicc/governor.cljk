@@ -70,8 +70,10 @@
      an Article 17 admissibility assessment expressed in the Statute's own
      limbs. No general-purpose ranking, index, league table or scoreboard."}
    {:gate/id :G10 :gate/rule
-    "Temporal floor — conduct before 2002-07-01, or before entry into force for
-     the State concerned, is outside jurisdiction ratione temporis."}
+    "Temporal window — conduct before 2002-07-01, before entry into force for
+     the State concerned, or on or after the day its withdrawal took effect
+     (Article 127), is outside jurisdiction ratione temporis. A date that
+     cannot be read is a refusal."}
    {:gate/id :G11 :gate/rule
     "Lawful-collection only — public sources and lawful disclosures. No
      intrusion, no compromised material, no bot-detection evasion, no
@@ -211,14 +213,22 @@
 (defn check-G10 [dossier]
   (let [floor (:test/floor statute/temporal)
         conduct (:dossier/conduct-window dossier)
-        {:keys [from state-entry-into-force]} conduct
-        earliest (->> [floor state-entry-into-force] (remove nil?) (sort) (last))]
+        {:keys [from state-entry-into-force state-withdrawal-effective]} conduct
+        given    (remove nil? [from state-entry-into-force state-withdrawal-effective])
+        day      (statute/iso-day from)
+        end      (statute/iso-day state-withdrawal-effective)
+        earliest (->> [floor (statute/iso-day state-entry-into-force)] (remove nil?) (sort) (last))]
     (cond
       (nil? from) (refusal :G10 :no-evidence
                            {:scanned 0 :note "no conduct window recorded"})
-      (and earliest (neg? (compare (str from) (str earliest))))
+      (not-every? statute/iso-day given)
+      (refusal :G10 :unreadable-date {:scanned (count given) :dates (vec given)})
+      (neg? (compare day earliest))
       (refusal :G10 :before-temporal-floor
-               {:scanned 1 :conduct-from from :floor earliest}))))
+               {:scanned 1 :conduct-from from :floor earliest})
+      (and end (not (neg? (compare day end))))
+      (refusal :G10 :after-withdrawal
+               {:scanned 1 :conduct-from from :withdrawal-effective end}))))
 
 (defn check-G11 [dossier]
   (let [srcs (into [] (mapcat :assertion/sources) (assertions-of dossier))

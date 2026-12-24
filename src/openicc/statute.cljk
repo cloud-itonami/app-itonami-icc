@@ -120,6 +120,46 @@
           declaration."
          :test/floor "2002-07-01"}))
 
+(def withdrawal
+  "Article 127. The other end of the temporal window. A State stays a Party
+  until the withdrawal takes effect; conduct on that day is already outside
+  (the Court's own window for the Philippines ends 2019-03-16, the day before
+  the withdrawal took effect on 2019-03-17)."
+  (seed {:test/id :withdrawal
+         :test/article "127"
+         :test/ja "脱退"
+         :test/rule
+         "127(1): a withdrawal takes effect one year after the date of receipt
+          of the notification, unless the notification specifies a later date.
+          127(2): it does not prejudice the continued consideration of any
+          matter already under consideration by the Court before that date."}))
+
+(defn iso-day
+  "The calendar day of an ISO-8601 date or timestamp, or nil. Dates here are
+  compared as text, and `2002-6-30` sorts AFTER `2002-07-01`: a date this
+  cannot read must never reach a comparison."
+  [s]
+  (when (string? s)
+    (second (re-matches #"(\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))(?:T.*)?" s))))
+
+(defn withdrawal-effective
+  "The first day the State is no longer a Party, from the notification date
+  and the later date it may specify; nil when no withdrawal is recorded,
+  :unreadable when one is recorded and its date cannot be read. An earlier
+  date than one year after the notification has no effect under 127(1)."
+  [{:keys [state-withdrawal-notified state-withdrawal-effective]}]
+  (let [given [state-withdrawal-notified state-withdrawal-effective]
+        notified (iso-day state-withdrawal-notified)
+        effective (iso-day state-withdrawal-effective)]
+    (cond
+      (every? nil? given) nil
+      (some (fn [d] (and (some? d) (nil? (iso-day d)))) given) :unreadable
+      :else (last (sort (remove nil?
+                                [effective
+                                 (when notified
+                                   (let [y (str (inc (parse-long (subs notified 0 4))))]
+                                     (str y (subs notified 4))))]))))))
+
 (def preconditions
   "Article 12(2). Either limb suffices. Article 12(3) lets a non-Party accept
   jurisdiction ad hoc."
@@ -324,7 +364,7 @@
   (into {}
         (for [e (concat crimes triggers preconditions admissibility-limbs
                         unwilling-indicia unable-indicia
-                        [temporal article-15 article-53])
+                        [temporal withdrawal article-15 article-53])
               :let [a (or (:crime/article e) (:trigger/article e)
                           (:precondition/article e) (:limb/article e)
                           (:indicium/article e) (:test/article e))]

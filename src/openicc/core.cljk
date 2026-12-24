@@ -72,7 +72,8 @@
      :dossier/triage       (examiner/seriousness intake)
      :dossier/rebuttal     (defence/not-run)
      :dossier/conduct-window {:from (:conduct-from situation)
-                              :state-entry-into-force (:state-entry-into-force situation)}
+                              :state-entry-into-force (:state-entry-into-force situation)
+                              :state-withdrawal-effective (jurisdiction/withdrawal-end situation)}
      :dossier/lineage      (into [] (comp (mapcat :assertion/sources)
                                           (keep :source/cid)
                                           (distinct))

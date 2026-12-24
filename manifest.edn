@@ -54,7 +54,7 @@
   {:gate "G7"  :rule "a named finding requires a 2f+1 quorum certificate over its content address"}
   {:gate "G8"  :rule "Article 15(2) channel only - never press, party, or public list"}
   {:gate "G9"  :rule "rating only in Article 17 limbs; no index, ranking or league table"}
-  {:gate "G10" :rule "temporal floor is the LATER of 2002-07-01 and the State's entry into force"}
+  {:gate "G10" :rule "temporal window: from the LATER of 2002-07-01 and the State's entry into force, until the day a withdrawal takes effect (Article 127); an unreadable date is refused"}
   {:gate "G11" :rule "lawful collection only; no intrusion, compromised material or access-control bypass"}
   {:gate "G12" :rule "append-only lineage; a refusal is a record, not a silence"}
   {:gate "G13" :rule "Article 66 presumption of innocence; state allegation and source, never guilt"}
